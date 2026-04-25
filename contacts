@@ -1,0 +1,36 @@
+const hubspot = require('@hubspot/api-client');
+
+const accessToken = 'YOUR_ACCESS_TOKEN';
+
+const hubspotClient = new hubspot.Client({ accessToken });
+
+async function getContacts() {
+  try {
+    const limit = 10;
+    const after = undefined;
+    const properties = ['email', 'firstname', 'lastname', 'company'];
+    const propertiesWithHistory = undefined;
+    const associations = undefined;
+    const archived = false;
+
+    const apiResponse = await hubspotClient.crm.contacts.basicApi.getPage(
+      limit,
+      after,
+      properties,
+      propertiesWithHistory,
+      associations,
+      archived
+    );
+
+    console.log('Contacts:', JSON.stringify(apiResponse.results, null, 2));
+    return apiResponse.results;
+  } catch (e) {
+    if (e.message === 'HTTP request failed') {
+      console.error('Request failed:', JSON.stringify(e.response, null, 2));
+    } else {
+      console.error('Error:', e);
+    }
+  }
+}
+
+getContacts();
